@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Carrito - Carnicería Pochito{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 py-8 px-4 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="flex items-center gap-3 mb-2">
+                <a href="{{ url_for('index') }}" class="p-2 hover:bg-white dark:hover:bg-gray-700 rounded-lg transition-colors">
+                    <svg class="w-6 h-6 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </a>
+                <h1 class="text-4xl font-bold text-gray-800 dark:text-white">Carrito de Compras</h1>
+            </div>
+            <p class="text-gray-600 dark:text-gray-300">Revisa y confirma tus productos antes de proceder al pago</p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Lista de productos -->
+            <div class="lg:col-span-2">
+                <div id="carrito-detallado" class="space-y-4">
+                    <!-- Los productos se cargarán dinámicamente aquí -->
+                </div>
+                <!-- Mensaje carrito vacío -->
+                <div id="carrito-vacio" class="hidden text-center py-16">
+                    <div class="w-24 h-24 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-12 h-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Tu carrito está vacío</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">Agrega productos de nuestra tienda para comenzar</p>
+                    <a href="{{ url_for('index') }}" class="inline-block bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                        Seguir comprando
+                    </a>
+                </div>
+            </div>
+
+            <!-- Resumen de compra -->
+            <div class="lg:col-span-1">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg dark:shadow-2xl sticky top-24 border border-gray-100 dark:border-gray-700 transition-colors duration-300">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">Resumen del Pedido</h2>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between text-gray-600 dark:text-gray-300">
+                            <span>Subtotal</span>
+                            <span id="subtotal" class="font-semibold">S/. 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 dark:text-gray-300">
+                            <span>Envío</span>
+                            <span id="envio" class="font-semibold text-green-600 dark:text-green-400">Gratis</span>
+                        </div>
+                        <div class="border-t dark:border-gray-700 pt-3">
+                            <div class="flex justify-between">
+                                <span class="text-lg font-bold text-gray-800 dark:text-white">Total</span>
+                                <span id="total" class="text-2xl font-bold text-red-600 dark:text-red-400">S/. 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{{ url_for('pagos') }}" 
+                       id="btn-proceder-pago"
+                       class="block w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white py-3 rounded-lg font-bold transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed text-center shadow-lg dark:shadow-xl">
+                        Proceder al pago
+                    </a>
+
+                    <button onclick="carrito.limpiarCarrito()" 
+                            id="btn-limpiar-carrito"
+                            class="block w-full mt-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 py-2 rounded-lg font-semibold transition">
+                        Vaciar carrito
+                    </button>
+
+                    <div class="mt-6 pt-6 border-t dark:border-gray-700 space-y-3 text-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-600 dark:text-gray-300">Transacción 100% segura</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12a3 3 0 100-6 3 3 0 000 6z"></path>
+                                <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-600 dark:text-gray-300">Garantía en todos nuestros productos</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.3A4.5 4.5 0 1113.5 13H11V9.413l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13H5.5z"></path>
+                            </svg>
+                            <span class="text-gray-600 dark:text-gray-300">Entrega rápida a tu domicilio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/carrito.js') }}"></script>
+<script src="{{ url_for('static', filename='js/carrito-detallado.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Equipos Adicionales - Carnicería Pochito{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/adicionales.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="header-section">
+    <h1>Equipos Adicionales</h1>
+</section>
+
+<section class="productos-section">
+    <div class="productos-wrapper">
+        <div id="productos-container" class="productos-grid"></div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/adicionales.js') }}"></script>
+{% endblock %}

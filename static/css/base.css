@@ -1,0 +1,335 @@
+/* ============================================ */
+/* ESTILOS BASE RESPONSIVOS Y COMPATIBLES TEMAS */
+/* ============================================ */
+
+/* Fuente Inter */
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+/* === HEADER SIEMPRE VISIBLE === */
+header {
+    background-color: #1a202c !important;
+    color: white !important;
+    min-height: 70px !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 50 !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+header nav {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    color: white !important;
+    flex-wrap: wrap !important;
+}
+
+header nav > div:nth-child(2) {
+    flex: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+
+@media (max-width: 768px) {
+    header nav > div:nth-child(2) {
+        flex: 1 0 100% !important;
+        order: 3 !important;
+    }
+}
+
+header .nav-link {
+    color: white !important;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+    header nav {
+        padding: 0.5rem 0 !important;
+    }
+    
+    header .nav-link {
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.75rem !important;
+        margin: 0 0.25rem !important;
+    }
+    
+    header button {
+        padding: 0.25rem !important;
+    }
+    
+    header a[href*="admin"],
+    header a[href*="perfil"],
+    header a[href*="logout"],
+    header a[href*="pagos"] {
+        display: none !important;
+    }
+}
+
+header .text-red-500,
+header .text-red-400 {
+    color: #ef4444 !important;
+}
+
+header .text-gray-400 {
+    color: #9ca3af !important;
+}
+
+/* === BOTONES === */
+.btn-primary {
+    @apply bg-red-600 px-4 py-2 rounded-lg font-semibold shadow-md transition duration-300 transform hover:scale-105 hover:bg-red-700;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #dc2626;
+}
+
+.btn-secondary {
+    @apply bg-gray-200 px-4 py-2 rounded-lg font-semibold shadow-md transition duration-300;
+    color: #111827;
+    border: none;
+    cursor: pointer;
+}
+
+/* === NAVEGACIÓN === */
+.nav-link {
+    @apply py-2 px-1 hover:text-red-500 transition duration-300 transform hover:scale-105 focus:outline-none;
+    color: var(--text-primary, #111827);
+}
+
+.nav-link:hover {
+    color: #ef4444;
+}
+
+/* === DROPDOWN === */
+.dropdown-item {
+    @apply block px-4 py-2 text-sm hover:bg-red-50 hover:text-red-600 transition duration-150;
+    background-color: var(--bg-secondary, white);
+    color: var(--text-primary, #111827);
+}
+
+.dropdown-item:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* === BODY Y ESTRUCTURA === */
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg-primary, #f3f4f6);
+    color: var(--text-primary, #111827);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* === SIDEBAR CARRITO === */
+@media (max-width: 640px) {
+    #sidebar-carrito {
+        width: 100% !important;
+        right: 0;
+    }
+}
+
+#sidebar-carrito {
+    background-color: var(--bg-secondary, white);
+    color: var(--text-primary, #111827);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* === IMÁGENES === */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+img.lazy {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+img.lazy.loaded {
+    opacity: 1;
+}
+
+/* === CONTENEDORES === */
+.container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.container-fluid {
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* === FOOTER === */
+footer {
+    font-size: 0.9rem;
+    text-align: center;
+    background-color: var(--bg-secondary, #111827);
+    color: var(--text-secondary, #666);
+    padding: 1.5rem 0;
+    margin-top: auto;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* === ANIMACIONES === */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes desaparecer {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+.fade-in {
+    animation: aparecer 0.5s ease forwards;
+}
+
+.fade-out {
+    animation: desaparecer 0.5s ease forwards;
+}
+
+.fade-in-slow {
+    animation: aparecer 1s ease forwards;
+}
+
+/* === VALIDACIÓN DE INPUTS === */
+.input-invalid {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 1px #ef4444 !important;
+}
+
+.input-valid {
+    border-color: #10b981 !important;
+}
+
+.error-text {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.success-text {
+    color: #10b981;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.warning-text {
+    color: #f59e0b;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* === ESTILOS COMUNES === */
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-auto {
+    margin-top: auto;
+}
+
+.mb-auto {
+    margin-bottom: auto;
+}
+
+/* === UTILIDADES === */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+.opacity-50 {
+    opacity: 0.5;
+}
+
+.opacity-75 {
+    opacity: 0.75;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .hidden-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .hidden-desktop {
+        display: none !important;
+    }
+}
+
+/* === SCROLL SMOOTH === */
+.scroll-smooth {
+    scroll-behavior: smooth;
+}
+
+/* === ESTILOS PARA DARK MODE === */
+[data-theme="dark"] body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] footer {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .nav-link {
+    color: white !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}

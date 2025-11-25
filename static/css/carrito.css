@@ -1,0 +1,80 @@
+.cart-item {
+  transition: all 0.3s ease;
+  animation: slideIn 0.3s ease-out;
+}
+
+.cart-item:hover {
+  transform: translateX(4px);
+}
+
+.total {
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: #dc2626;
+}
+
+.fade-in {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode support */
+[data-theme="dark"] .cart-item {
+  background-color: rgba(31, 41, 55, 0.5) !important;
+  border-color: rgba(75, 85, 99, 0.3) !important;
+  color: #f3f4f6 !important;
+}
+
+[data-theme="dark"] .cart-item:hover {
+  background-color: rgba(31, 41, 55, 0.7) !important;
+}
+
+[data-theme="dark"] .cart-item input {
+  background-color: rgba(17, 24, 39, 0.5) !important;
+  color: #f3f4f6 !important;
+  border-color: rgba(75, 85, 99, 0.3) !important;
+}
+
+[data-theme="dark"] .cart-item button {
+  color: #f87171 !important;
+}
+
+/* Animación para cantidad */
+.cantidad-input {
+  transition: all 0.2s ease;
+}
+
+.cantidad-input:focus {
+  transform: scale(1.05);
+}
+
+/* Animación para botones */
+.btn-carrito {
+  transition: all 0.3s ease;
+}
+
+.btn-carrito:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}

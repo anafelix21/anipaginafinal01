@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Carnicería Pochito</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h1>🥩 Panel de Administración - Carnicería Pochito</h1>
+        <div class="navbar-right">
+            <span>👤 {{ admin_name }}</span>
+            <a href="{{ url_for('admin_logout') }}">🚪 Cerrar Sesión</a>
+        </div>
+    </div>
+
+    <!-- CONTAINER -->
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <button class="tab-btn active" data-tab="dashboard">📊 Dashboard</button>
+            <button class="tab-btn" data-tab="agregar-producto">➕ Agregar Producto</button>
+            <button class="tab-btn" data-tab="productos">🏪 Ver Productos</button>
+            <button class="tab-btn" data-tab="usuarios">👤 Usuarios</button>
+            <button class="tab-btn" data-tab="compras">🛒 Compras</button>
+            <button class="tab-btn" data-tab="reclamos">📘 Reclamos</button>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <div id="alertContainer"></div>
+
+            <!-- TAB: DASHBOARD -->
+            <div id="dashboard" class="tab-content active">
+                <div class="welcome-section">
+                    <h2>¡Bienvenido, {{ admin_name }}!</h2>
+                    <p>Resumen rápido de tu negocio.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>Total de Usuarios</h3>
+                        <div class="number">{{ total_usuarios }}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total de Productos</h3>
+                        <div class="number">{{ total_productos }}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total de Compras</h3>
+                        <div class="number">{{ total_pedidos }}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total de Reclamos</h3>
+                        <div class="number">{{ total_reclamos }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: AGREGAR PRODUCTO -->
+            <div id="agregar-producto" class="tab-content">
+                <div class="panel-header">
+                    <h2>Agregar Nuevo Producto</h2>
+                </div>
+
+                <form id="productoForm" class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre del Producto *</label>
+                            <input type="text" id="nombre" placeholder="Ej: Bistec de res" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio (₡) *</label>
+                            <input type="number" id="precio" step="0.01" placeholder="Ej: 8500" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stock *</label>
+                            <input type="number" id="stock" placeholder="Ej: 50" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre de Imagen *</label>
+                            <input type="text" id="imagen" placeholder="Ej: bistec.jpg" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea id="descripcion" placeholder="Descripción del producto..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categorías (selecciona una o más)</label>
+                        <div id="categoriasContainer" class="checkboxes-container"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">💾 Guardar Producto</button>
+                        <button type="reset" class="btn btn-secondary">🔄 Limpiar Formulario</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TAB: VER PRODUCTOS -->
+            <div id="productos" class="tab-content">
+                <div class="panel-header">
+                    <h2>Productos Registrados</h2>
+                </div>
+
+                <div class="tabla-container">
+                    <table id="tablaProductos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Categorías</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Imagen</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productosBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB: USUARIOS -->
+            <div id="usuarios" class="tab-content">
+                <div class="panel-header">
+                    <h2>Gestión de Usuarios</h2>
+                </div>
+
+                <div class="tabla-container">
+                    <table id="tablaUsuarios">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Provincia</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuariosBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB: COMPRAS -->
+            <div id="compras" class="tab-content">
+                <div class="panel-header">
+                    <h2>Gestión de Compras</h2>
+                </div>
+
+                <div class="tabla-container">
+                    <table id="tablaCompras">
+                        <thead>
+                            <tr>
+                                <th>ID Pedido</th>
+                                <th>Usuario</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comprasBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB: RECLAMOS -->
+            <div id="reclamos" class="tab-content">
+                <div class="panel-header">
+                    <h2>Gestión de Reclamos</h2>
+                </div>
+
+                <div class="tabla-container">
+                    <table id="tablaReclamos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Tipo</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reclamosBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR PRODUCTO -->
+    <div id="productoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModalProducto()">&times;</span>
+            <h2>Editar Producto</h2>
+
+            <form id="productoEditForm">
+                <input type="hidden" id="productoId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre *</label>
+                        <input type="text" id="editNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio *</label>
+                        <input type="number" id="editPrecio" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Stock *</label>
+                        <input type="number" id="editStock" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Imagen *</label>
+                        <input type="text" id="editImagen" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="editDescripcion" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">💾 Actualizar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL VER DETALLES COMPRA -->
+    <div id="compraModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModalCompra()">&times;</span>
+            <h2>Detalles de Compra</h2>
+            <div id="compraDetails"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+</body>
+</html>

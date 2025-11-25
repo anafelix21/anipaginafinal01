@@ -1,0 +1,82 @@
+/* Fondo general */
+body {
+    background-color: #f8f8f8;
+}
+
+/* Tarjeta de producto */
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #f9a8d4;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+}
+
+/* Imagen */
+.product-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    filter: brightness(0.95);
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* Información */
+.product-info {
+    padding: 16px;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.descripcion {
+    font-size: 0.9rem;
+    color: #666;
+    height: 40px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.precio {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #be185d;
+    margin-bottom: 6px;
+}
+
+.stock {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+/* Botón agregar */
+.agregar-carrito {
+    background-color: #db2777;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.agregar-carrito:hover {
+    background-color: #be185d;
+    transform: scale(1.05);
+}

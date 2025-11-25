@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}Pago - Carnicería Pochito{% endblock %}
+
+{% block extra_css %}
+<link href="{{ url_for('static', filename='css/pagos.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<main class="min-h-screen py-12 px-4 transition-colors duration-300">
+  
+  <!-- Header -->
+  <div class="max-w-6xl mx-auto mb-8">
+    <div class="flex items-center gap-3 mb-4">
+      <a href="{{ url_for('carrito') }}" class="p-2 hover:bg-opacity-70 rounded-lg transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </a>
+      <h1 class="text-3xl font-bold">Finalizar Compra</h1>
+    </div>
+    
+    <!-- Progreso -->
+    <div class="flex items-center gap-2 max-w-2xl">
+      <div class="flex-1">
+        <div class="h-2 bg-red-600 rounded-full"></div>
+        <p class="text-xs mt-1">Carrito</p>
+      </div>
+      <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+      </svg>
+      <div class="flex-1">
+        <div class="h-2 bg-red-600 rounded-full"></div>
+        <p class="text-xs mt-1 font-semibold">Pago</p>
+      </div>
+      <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+      </svg>
+      <div class="flex-1">
+        <div class="h-2 bg-red-600 rounded-full"></div>
+        <p class="text-xs mt-1">Confirmación</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div id="payment-section" class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Columna izquierda - Formulario -->
+      <div class="lg:col-span-2 space-y-6">
+        
+        <!-- Card de Entrega -->
+        <div class="card">
+          <div class="card-header">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold">Detalles de Entrega</h2>
+            </div>
+          </div>
+          
+          <div class="card-body">
+            <div class="space-y-4">
+              <div>
+                <label class="input-label">Tipo de entrega</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" class="delivery-option active" data-value="delivery">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                    </svg>
+                    <span>Delivery</span>
+                  </button>
+                  <button type="button" class="delivery-option" data-value="pickup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
+                    <span>Recoger</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="address-field">
+                <label for="address" class="input-label">Dirección de entrega</label>
+                <input type="text" id="address" placeholder="Ej. Av. Los Álamos 123, Lima" class="input-field" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card de Método de Pago -->
+        <div class="card">
+          <div class="card-header">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold">Método de Pago</h2>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="space-y-3">
+              <button type="button" class="payment-method active" data-method="card">
+                <div class="flex items-center gap-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                  </svg>
+                  <div class="flex-1 text-left">
+                    <p class="font-semibold">Tarjeta de crédito/débito</p>
+                    <p class="text-sm">Visa, Mastercard, American Express</p>
+                  </div>
+                </div>
+                <div class="checkmark"></div>
+              </button>
+
+              <button type="button" class="payment-method" data-method="yape">
+                <div class="flex items-center gap-3">
+                  <img src="{{ url_for('static', filename='image/yape.png') }}" alt="Yape" class="w-6 h-6 object-contain">
+                  <div class="flex-1 text-left">
+                    <p class="font-semibold">Yape / Plin</p>
+                    <p class="text-sm">Pago instantáneo con código QR</p>
+                  </div>
+                </div>
+                <div class="checkmark"></div>
+              </button>
+
+              <button type="button" class="payment-method" data-method="cod">
+                <div class="flex items-center gap-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                  </svg>
+                  <div class="flex-1 text-left">
+                    <p class="font-semibold">Pago contra entrega</p>
+                    <p class="text-sm">Paga cuando recibas tu pedido</p>
+                  </div>
+                </div>
+                <div class="checkmark"></div>
+              </button>
+            </div>
+
+            <!-- Formulario de tarjeta -->
+            <form id="card-form" class="mt-6 space-y-4">
+              <div>
+                <label for="card-name" class="input-label">Nombre del titular</label>
+                <input type="text" id="card-name" placeholder="Como aparece en la tarjeta" class="input-field">
+              </div>
+
+              <div>
+                <label for="card-number" class="input-label">Número de tarjeta</label>
+                <div class="relative">
+                  <input type="text" id="card-number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" class="input-field font-mono pr-12">
+                  <div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
+                    <img src="{{ url_for('static', filename='image/visa.png') }}" alt="Visa" class="h-6 opacity-40">
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="card-expiry" class="input-label">Expiración</label>
+                  <input type="text" id="card-expiry" maxlength="5" placeholder="MM/AA" class="input-field">
+                </div>
+                <div>
+                  <label for="card-cvv" class="input-label">CVV</label>
+                  <input type="password" id="card-cvv" maxlength="4" placeholder="123" class="input-field">
+                </div>
+              </div>
+            </form>
+
+            <!-- Panel de Yape/Plin -->
+            <div id="yape-panel" class="hidden mt-6">
+              <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 text-center transition-colors duration-300">
+                <div class="bg-white inline-block rounded-xl p-4 shadow-md mb-4">
+                  <img src="{{ url_for('static', filename='image/qr.jpg') }}" alt="QR Yape" class="w-48 h-48 object-contain mx-auto">
+                </div>
+                <p class="text-gray-700 font-medium mb-2">Escanea el código QR o envía al:</p>
+                <p class="text-2xl font-bold text-purple-600 mb-4">+51 987 654 321</p>
+                <p class="text-sm text-gray-500">Una vez realizado el pago, presiona "Confirmar pedido"</p>
+              </div>
+            </div>
+
+            <!-- Panel de Contra Entrega -->
+            <div id="cod-panel" class="hidden mt-6">
+              <div class="bg-blue-50 border border-blue-200 rounded-xl p-5 transition-colors duration-300">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <h3 class="font-bold mb-2">Información importante</h3>
+                    <ul class="space-y-2 text-sm">
+                      <li class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Verifica tu dirección antes de confirmar</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Prepara el monto exacto o ten cambio disponible</span>
+                      </li>
+                      <li class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>El repartidor te entregará tu comprobante</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha - Resumen -->
+      <div class="lg:col-span-1">
+        <div class="card sticky top-24">
+          <div class="card-header">
+            <h3 class="text-lg font-bold">Resumen del Pedido</h3>
+          </div>
+          
+          <div class="card-body">
+            <div class="space-y-3 mb-4">
+              <div class="flex justify-between">
+                <span>Subtotal</span>
+                <span id="payment-subtotal" class="font-medium">S/ 0.00</span>
+              </div>
+              <!-- IGV eliminado: no se muestra ni se cobra -->
+              <div class="flex justify-between">
+                <span>Envío</span>
+                <span id="payment-envio" class="font-medium text-green-600">Gratis</span>
+              </div>
+              <div class="border-t pt-3 flex justify-between text-lg font-bold">
+                <span>Total</span>
+                <span id="payment-total" class="text-red-600">S/ 0.00</span>
+              </div>
+            </div>
+
+            <button id="confirm-button" class="btn-primary">
+              <span>Confirmar Pedido</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </button>
+
+            <div class="mt-4 pt-4 border-t">
+              <p class="text-xs text-center">
+                <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                Pago seguro y protegido
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pagos.js') }}"></script>
+{% endblock %}

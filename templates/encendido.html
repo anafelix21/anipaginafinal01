@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Combustible y Encendido - Carnicería Pochito{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/encendido.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="encendido-hero text-white py-16 text-center shadow-lg">
+    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+        Combustible y Encendido
+    </h1>
+</section>
+
+<section class="py-12 px-4 sm:px-6 lg:px-8 bg-gray-100">
+    <div class="max-w-7xl mx-auto">
+        <div id="productos-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/encendido.js') }}"></script>
+{% endblock %}

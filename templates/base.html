@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Carnicería Pochito{% endblock %}</title>
+
+  <!-- Google Fonts + Tailwind -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Archivos CSS externos - ORDEN CRÍTICO -->
+  <!-- 1. Estilos base primero -->
+  <link href="{{ url_for('static', filename='css/base.css') }}" rel="stylesheet">
+  <!-- 2. Temas después (sobrescribe variables) -->
+  <link href="{{ url_for('static', filename='css/dark-mode.css') }}" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body class="bg-gray-50 flex flex-col min-h-screen font-inter">
+
+  <!-- HEADER -->
+  <header class="bg-gray-900 shadow-lg sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center text-white">
+      <a href="{{ url_for('index') }}" class="text-3xl font-bold tracking-wider text-red-500 hover:text-red-400 transition transform hover:scale-105">
+        POCHITO <span class="text-lg text-gray-400 font-light hidden sm:inline">| Carnes</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="flex flex-wrap space-x-2 md:space-x-4 items-center text-xs sm:text-sm md:text-base font-medium justify-center md:justify-end flex-1">
+        <a href="{{ url_for('index') }}" class="nav-link">Inicio</a>
+        <a href="{{ url_for('nosotros') }}" class="nav-link">Nosotros</a>
+        {% if session.get('is_authenticated') %}
+        <a href="{{ url_for('libros') }}" class="nav-link">Libros</a>
+        {% endif %}
+
+        <!-- Dropdown Tipos de Carne -->
+        <div class="relative group">
+          <button class="nav-link flex items-center">
+            Tipos de Carne
+            <svg class="ml-1 h-5 w-5 transition-transform duration-300 group-hover:rotate-180"
+                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                    clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div
+            class="absolute right-0 mt-3 w-56 bg-white text-gray-800 rounded-xl shadow-2xl z-50 opacity-0 scale-95 transition-all duration-300 invisible group-hover:visible group-hover:opacity-100 group-hover:scale-100 border border-red-100/50">
+            <div class="py-1 flex flex-col">
+              <a href="{{ url_for('productos_res') }}" class="dropdown-item">Carne de Res / Vacuno</a>
+              <a href="{{ url_for('productos_cerdo') }}" class="dropdown-item">Carne de Cercho</a>
+              <a href="{{ url_for('productos_pollo') }}" class="dropdown-item">Carne de Pollo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown Todo para Asar -->
+        <div class="relative group">
+          <button class="nav-link flex items-center">
+            Todo para Asar
+            <svg class="ml-1 h-5 w-5 transition-transform duration-300 group-hover:rotate-180"
+                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                    clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div
+            class="absolute right-0 mt-3 w-56 bg-white text-gray-800 rounded-xl shadow-2xl z-50 opacity-0 scale-95 transition-all duration-300 invisible group-hover:visible group-hover:opacity-100 group-hover:scale-100 border border-red-100/50">
+            <div class="py-1 flex flex-col">
+              <a href="{{ url_for('cuchillos') }}" class="dropdown-item">Cuchillos y Utensilios</a>
+              <a href="{{ url_for('parrillas') }}" class="dropdown-item">Parrilas y Soportes</a>
+              <a href="{{ url_for('limpieza') }}" class="dropdown-item">Limpieza y Mantenimiento</a>
+              <a href="{{ url_for('encendido') }}" class="dropdown-item">Combustible y Encendido</a>
+              <a href="{{ url_for('adicionales') }}" class="dropdown-item">Equipos adicionales</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón de cambio de tema -->
+        <button id="theme-toggle-nav" class="nav-link flex items-center hover:text-red-400 transition rounded-lg p-2 hover:bg-gray-800" title="Cambiar tema">
+          <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+          </svg>
+        </button>
+
+        {% if session.get('is_authenticated') %}
+        <a href="{{ url_for('pagos') }}" class="nav-link flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+          </svg>
+          Métodos de Pago
+        </a>
+
+        <!-- 🔹 PANEL ADMIN (SOLO PARA ADMINISTRADORES - OCULTO PARA USUARIOS NORMALES) -->
+        {% if session.get('is_admin') and session.get('admin_id') and not session.get('user_id') %}
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-link flex items-center bg-purple-600 hover:bg-purple-700 px-3 py-2 rounded-lg text-white transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          Admin
+        </a>
+        {% endif %}
+
+        <!-- 🔹 PERFIL DEL USUARIO -->
+        <a href="{{ url_for('perfil') }}" class="nav-link flex items-center bg-red-600 hover:bg-red-700 px-3 py-2 rounded-lg text-white transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M5.121 17.804A4 4 0 018 16h8a4 4 0 012.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Perfil
+        </a>
+
+        <!-- 🔹 CERRAR SESIÓN -->
+        <a href="{{ url_for('logout') }}" class="nav-link flex items-center bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg text-white transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Cerrar
+        </a>
+
+        <!-- Botón carrito -->
+        <button onclick="toggleCarrito()" class="relative p-2 rounded-full hover:bg-gray-800 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span id="contador-carrito"
+                class="absolute top-0 right-0 inline-flex items-center justify-center w-5 h-5 text-xs font-bold bg-red-600 border-2 border-gray-900 rounded-full">0</span>
+        </button>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="nav-link flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          Iniciar Sesión / Registro
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Mobile: hamburger + menu -->
+      <div class="flex items-center md:hidden">
+        <button id="menu-toggle" aria-label="Abrir menú" class="p-2 rounded-md hover:bg-gray-800">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <!-- Mostrar carrito en móvil -->
+        <button onclick="toggleCarrito()" class="relative p-2 ml-2 rounded-full hover:bg-gray-800 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </button>
+      </div>
+      <!-- menú móvil desplegable (invisible por defecto) -->
+      <div id="mobile-menu" class="hidden absolute top-full right-4 mt-2 w-64 bg-white rounded-lg shadow-lg z-50 p-4 md:hidden">
+        <nav class="flex flex-col gap-2 text-gray-800">
+          <a href="{{ url_for('index') }}" class="py-2 px-3 rounded hover:bg-gray-100">Inicio</a>
+          <a href="{{ url_for('nosotros') }}" class="py-2 px-3 rounded hover:bg-gray-100">Nosotros</a>
+
+          <!-- Submenu: Tipos de Carne -->
+          <div>
+            <button data-toggle="submenu" data-target="submenu-carne" class="w-full text-left py-2 px-3 rounded hover:bg-gray-100 flex items-center justify-between">
+              <span>Tipos de Carne</span>
+              <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div id="submenu-carne" class="hidden flex flex-col pl-3 mt-1">
+              <a href="{{ url_for('productos_res') }}" class="py-2 px-2 rounded hover:bg-gray-100">Carne de Res / Vacuno</a>
+              <a href="{{ url_for('productos_cerdo') }}" class="py-2 px-2 rounded hover:bg-gray-100">Carne de Cerdo</a>
+              <a href="{{ url_for('productos_pollo') }}" class="py-2 px-2 rounded hover:bg-gray-100">Carne de Pollo</a>
+            </div>
+          </div>
+
+          <!-- Submenu: Todo para Asar -->
+          <div>
+            <button data-toggle="submenu" data-target="submenu-asar" class="w-full text-left py-2 px-3 rounded hover:bg-gray-100 flex items-center justify-between">
+              <span>Todo para Asar</span>
+              <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div id="submenu-asar" class="hidden flex flex-col pl-3 mt-1">
+              <a href="{{ url_for('cuchillos') }}" class="py-2 px-2 rounded hover:bg-gray-100">Cuchillos y Utensilios</a>
+              <a href="{{ url_for('parrillas') }}" class="py-2 px-2 rounded hover:bg-gray-100">Parrillas y Soportes</a>
+              <a href="{{ url_for('limpieza') }}" class="py-2 px-2 rounded hover:bg-gray-100">Limpieza y Mantenimiento</a>
+              <a href="{{ url_for('encendido') }}" class="py-2 px-2 rounded hover:bg-gray-100">Combustible y Encendido</a>
+              <a href="{{ url_for('adicionales') }}" class="py-2 px-2 rounded hover:bg-gray-100">Equipos adicionales</a>
+            </div>
+          </div>
+
+          {% if session.get('is_authenticated') %}
+          <a href="{{ url_for('libros') }}" class="py-2 px-3 rounded hover:bg-gray-100">Libros</a>
+          <a href="{{ url_for('pagos') }}" class="py-2 px-3 rounded hover:bg-gray-100">Pagos</a>
+          {% if session.get('is_admin') and session.get('admin_id') and not session.get('user_id') %}
+          <a href="{{ url_for('admin_dashboard') }}" class="py-2 px-3 rounded hover:bg-purple-100 text-purple-600 font-semibold">👨‍💻 Panel Admin</a>
+          {% endif %}
+          <a href="{{ url_for('perfil') }}" class="py-2 px-3 rounded hover:bg-gray-100">Perfil</a>
+          <a href="{{ url_for('logout') }}" class="py-2 px-3 rounded hover:bg-red-100 text-red-600 font-semibold flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Cerrar sesión
+          </a>
+          {% else %}
+          <a href="{{ url_for('login') }}" class="py-2 px-3 rounded hover:bg-gray-100">Iniciar Sesión / Registro</a>
+          {% endif %}
+        </nav>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="flex-grow">
+    {% block content %}{% endblock %}
+  </main>
+
+ <!-- FOOTER MEJORADO CON REDES REALES -->
+<footer class="bg-gray-900 text-gray-400 py-8 text-center mt-auto border-t border-red-700/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h3 class="text-lg text-white font-semibold mb-2">Conéctate con nosotros</h3>
+    <div class="flex justify-center space-x-6 mb-4">
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/51913608946" target="_blank"
+         class="hover:text-green-500 transition duration-200 flex items-center space-x-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.955 11.955 0 0012 0C5.373 0 0 5.373 0 12c0 2.12.555 4.097 1.604 5.822L0 24l6.432-1.611A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12 0-3.197-1.247-6.21-3.48-8.52zM12 22c-1.99 0-3.863-.532-5.468-1.452l-.387-.228-3.827.958.958-3.826-.228-.387A9.958 9.958 0 012 12c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10zm5.037-7.951c-.225-.112-1.33-.656-1.536-.731-.206-.075-.356-.112-.505.113s-.579.731-.708.88c-.129.15-.257.168-.482.056-.225-.113-.947-.348-1.803-1.107-.666-.593-1.116-1.323-1.247-1.548-.13-.225-.014-.347.1-.46.103-.103.225-.257.338-.385.113-.129.15-.225.225-.375.075-.15.038-.281-.019-.394-.056-.112-.505-1.219-.692-1.664-.182-.437-.367-.377-.505-.384l-.432-.007c-.138 0-.362.05-.55.237s-.723.706-.723 1.722.74 1.997.843 2.137c.112.138 1.458 2.223 3.535 3.118.494.213.879.34 1.18.437.496.157.947.135 1.303.082.398-.058 1.33-.543 1.518-1.068.188-.525.188-.975.131-1.068-.056-.094-.206-.15-.431-.262z"/>
+        </svg>
+        <span class="hidden sm:inline">WhatsApp</span>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/luis.benavente.965" target="_blank"
+         class="hover:text-blue-600 transition duration-200 flex items-center space-x-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M22.675 0h-21.35C.596 0 0 .596 0 1.326v21.348C0 23.404.596 24 1.326 24H12.82v-9.294H9.692V11.01h3.128V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.099 2.794.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.31h3.587l-.467 3.696h-3.12V24h6.116C23.404 24 24 23.404 24 22.674V1.326C24 .596 23.404 0 22.675 0z"/>
+        </svg>
+        <span class="hidden sm:inline">Facebook</span>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/carniceria_pochito/" target="_blank"
+         class="hover:text-pink-500 transition duration-200 flex items-center space-x-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.334 3.608 1.31.975.975 1.247 2.242 1.31 3.608.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.062 1.366-.334 2.633-1.31 3.608-.975.975-2.242 1.247-3.608 1.31-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.334-3.608-1.31-.975-.975-1.247-2.242-1.31-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.849c.062-1.366.334-2.633 1.31-3.608.975-.975 2.242-1.247 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.012 7.052.07 5.78.127 4.605.443 3.678 1.37 2.751 2.297 2.435 3.472 2.378 4.744.012 8.332 0 8.741 0 12s.012 3.668.07 4.948c.057 1.272.373 2.447 1.3 3.374.927.927 2.102 1.243 3.374 1.3C8.332 23.988 8.741 24 12 24s3.668-.012 4.948-.07c1.272-.057 2.447-.373 3.374-1.3.927-.927 1.243-2.102 1.3-3.374.058-1.28.07-1.689.07-4.948s-.012-3.668-.07-4.948c-.057-1.272-.373-2.447-1.3-3.374-.927-.927-2.102-1.243-3.374-1.3C15.668.012 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0-2.881 1.44 1.44 0 0 0 0 2.881z"/>
+        </svg>
+        <span class="hidden sm:inline">Instagram</span>
+      </a>
+    </div>
+
+    <p class="text-sm text-gray-400">&copy; {{ year }} Carnicería Pochito | Calidad y frescura garantizada.</p>
+    <div class="flex justify-center space-x-4 text-sm mt-2">
+      <a href="#" class="hover:text-red-500 transition duration-200">Términos y Condiciones</a>
+      <span class="text-gray-600">|</span>
+      <a href="#" class="hover:text-red-500 transition duration-200">Política de Privacidad</a>
+    </div>
+  </div>
+</footer>
+
+  <!-- 🛒 SIDEBAR DEL CARRITO -->
+  <div id="sidebar-carrito"
+       class="fixed top-0 right-0 w-80 h-full bg-white shadow-xl transform translate-x-full transition-transform duration-300 z-50">
+    <div class="p-4 flex justify-between items-center border-b">
+      <h2 class="text-xl font-bold">Tu Carrito</h2>
+      <button onclick="toggleCarrito()" class="text-red-600 text-lg">✖</button>
+    </div>
+    <div id="carrito-lista" class="p-4 overflow-y-auto h-[calc(100%-100px)]">
+      <p class="text-gray-500">El carrito está vacío.</p>
+    </div>
+    <div class="p-4 border-t">
+      <a href="{{ url_for('carrito') }}"
+         class="w-full inline-block text-center bg-green-600 text-white py-2 rounded hover:bg-green-800">
+         Ver carrito detallado
+      </a>
+    </div>
+  </div>
+
+  <!-- 🐮 CHATBOT -->
+  <div id="chatbot-container" class="fixed bottom-6 right-6 z-50">
+    <button id="chatbot-toggle"
+            class="bg-red-500 hover:bg-red-600 text-white p-4 rounded-full shadow-lg flex items-center justify-center transition transform hover:scale-105">
+      🐮
+    </button>
+    <div id="chatbot"
+         class="hidden bg-white rounded-2xl shadow-2xl w-80 md:w-96 mt-4 overflow-hidden border border-red-200">
+      <div class="bg-red-600 text-white flex items-center justify-between p-4">
+        <div class="flex items-center space-x-2">
+          <span class="text-2xl">🐮</span>
+          <h2 class="font-semibold text-lg">PochiBot</h2>
+        </div>
+        <button id="chatbot-close" class="hover:text-gray-200 text-xl">&times;</button>
+      </div>
+      <div id="chatbot-messages" class="p-4 h-64 overflow-y-auto bg-gray-50">
+        <div class="text-sm text-gray-600 mb-2">
+          👋 ¡Hola! Soy <strong>PochiBot</strong>, tu asistente de la carnicería. ¿En qué puedo ayudarte hoy?
+        </div>
+      </div>
+      <div class="border-t border-gray-200 bg-white p-3 flex items-center space-x-2">
+        <input id="chatbot-input" type="text" placeholder="Escribe tu mensaje..."
+               class="flex-grow p-2 text-sm border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-red-400">
+        <button id="chatbot-send"
+                class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full transition text-sm">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archivos JS externos -->
+  <script src="{{ url_for('static', filename='js/dark-mode.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/carrito.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/carrito-fallback.js') }}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

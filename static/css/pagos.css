@@ -1,0 +1,355 @@
+/* Página de Pagos - Estilos personalizados */
+
+/* Main container */
+main {
+    background: linear-gradient(to bottom, var(--bg-primary) 0%, var(--bg-secondary) 100%) !important;
+    color: var(--text-primary) !important;
+    transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+/* Cards */
+.card {
+    background: var(--bg-secondary);
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px 0 var(--shadow-color);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    color: var(--text-primary);
+}
+
+.card:hover {
+    box-shadow: 0 4px 6px -1px var(--shadow-md);
+}
+
+.card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Input fields */
+.input-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--input-border);
+    border-radius: 0.75rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text-primary);
+}
+
+.input-field:hover {
+    border-color: var(--accent-color);
+}
+
+.input-field:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--shadow-color);
+    transform: translateY(-1px);
+}
+
+.input-field::placeholder {
+    color: var(--text-tertiary);
+}
+
+/* Opciones de entrega */
+.delivery-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 2px solid var(--input-border);
+    border-radius: 0.75rem;
+    background: var(--bg-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.delivery-option:hover {
+    border-color: var(--accent-color);
+    background: var(--bg-tertiary);
+}
+
+.delivery-option.active {
+    border-color: var(--accent-color);
+    background: var(--bg-tertiary);
+    color: var(--accent-color);
+}
+
+.delivery-option svg {
+    color: currentColor;
+}
+
+/* Métodos de pago */
+.payment-method {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--input-border);
+    border-radius: 0.75rem;
+    background: var(--bg-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    color: var(--text-primary);
+}
+
+.payment-method:hover {
+    border-color: var(--accent-color);
+    background: var(--bg-tertiary);
+    transform: translateX(4px);
+}
+
+.payment-method.active {
+    border-color: var(--accent-color);
+    background: var(--bg-tertiary);
+    box-shadow: 0 0 0 3px var(--shadow-color);
+}
+
+.payment-method .checkmark {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--text-tertiary);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.payment-method.active .checkmark {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+}
+
+.payment-method.active .checkmark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: checkmarkPop 0.2s ease;
+}
+
+@keyframes checkmarkPop {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Botón primario */
+.btn-primary {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-dark) 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent-light) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px -2px var(--shadow-lg);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Animación de carga */
+.btn-primary.loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+}
+
+.btn-primary.loading::after {
+    content: '';
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    top: 50%;
+    left: 50%;
+    margin-left: -0.625rem;
+    margin-top: -0.625rem;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Formulario de tarjeta */
+#card-form {
+    animation: slideDown 0.3s ease-out;
+}
+
+#card-form.hidden {
+    display: none;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Paneles especiales */
+#yape-panel.hidden,
+#cod-panel.hidden {
+    display: none;
+}
+
+#yape-panel,
+#cod-panel {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Sticky sidebar */
+.sticky {
+    position: sticky;
+}
+
+/* Transiciones suaves */
+* {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+button, input, .payment-method, .delivery-option {
+    transition-duration: 200ms;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .sticky {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .card-header,
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .delivery-option {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+    
+    .payment-method {
+        padding: 0.875rem 1rem;
+    }
+}
+
+/* Estados de focus para accesibilidad */
+.input-field:focus-visible,
+.btn-primary:focus-visible,
+.delivery-option:focus-visible,
+.payment-method:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+}
+
+/* Mejoras visuales */
+.payment-method img {
+    filter: grayscale(100%);
+    transition: filter 0.2s ease;
+}
+
+.payment-method.active img,
+.payment-method:hover img {
+    filter: grayscale(0%);
+}
+
+/* Animación de entrada de página */
+.card {
+    animation: cardAppear 0.4s ease-out backwards;
+}
+
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

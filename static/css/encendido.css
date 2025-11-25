@@ -1,0 +1,38 @@
+/* === Estilos para Encendido === */
+
+/* Encabezado */
+.encendido-hero {
+    background: linear-gradient(90deg, #334155, #64748b);
+}
+
+/* Tarjetas de producto */
+.encendido-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid #cbd5e1;
+}
+
+.encendido-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(100, 116, 139, 0.4);
+}
+
+/* Imagen */
+.encendido-card img {
+    filter: brightness(0.95);
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.encendido-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* Botón */
+.encendido-card button {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.encendido-card button:hover {
+    background-color: #be185d;
+    transform: scale(1.05);
+}
